@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Calculator Suite</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg fixed-top custom-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold" href="#" data-target="dashboard">
+                <i class="fa-solid fa-calculator text-primary me-2"></i>CalcSuite
+            </a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars text-dark"></i>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 custom-nav-links">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" data-target="dashboard"><i class="fa-solid fa-house me-1"></i> Dashboard</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-target="calculator-list">
+                            <i class="fa-solid fa-plus-minus me-1"></i> Calculators
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-target="history"><i class="fa-solid fa-clock-rotate-left me-1"></i> History</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" data-target="about"><i class="fa-solid fa-circle-info me-1"></i> About</a>
+                    </li>
+                </ul>
+                <div class="d-flex align-items-center">
+                    <button id="theme-toggle" class="btn btn-icon btn-glass me-2" aria-label="Toggle Theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="container-fluid main-content">
+        <!-- Toast Container for Notifications -->
+        <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toast-container"></div>
+
+        <!-- 1. Dashboard Section -->
+        <section id="dashboard" class="calc-section active-section">
+            <div class="container py-5 mt-4">
+                <div class="welcome-banner glass-card p-4 rounded-4 mb-4 text-center slide-up">
+                    <h1 class="fw-bold mb-2">Welcome to Advanced Calculator Suite <span class="wave">👋</span></h1>
+                    <p class="text-muted mb-0">Your all-in-one platform for daily calculations and analytics.</p>
+                </div>
+                
+                <div class="row g-4 slide-up" style="animation-delay: 0.1s;">
+                    <div class="col-md-4">
+                        <div class="stat-card glass-card p-4 rounded-4 text-center h-100">
+                            <div class="stat-icon bg-primary-subtle text-primary mb-3">
+                                <i class="fa-solid fa-calculator fa-2x"></i>
+                            </div>
+                            <h3 class="fw-bold">8</h3>
+                            <p class="text-muted mb-0">Total Calculators</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-card glass-card p-4 rounded-4 text-center h-100">
+                            <div class="stat-icon bg-success-subtle text-success mb-3">
+                                <i class="fa-solid fa-clock-rotate-left fa-2x"></i>
+                            </div>
+                            <h3 class="fw-bold" id="dashboard-history-count">0</h3>
+                            <p class="text-muted mb-0">History Records</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-card glass-card p-4 rounded-4 text-center h-100">
+                            <div class="stat-icon bg-info-subtle text-info mb-3">
+                                <i class="fa-regular fa-calendar fa-2x"></i>
+                            </div>
+                            <h4 class="fw-bold" id="dashboard-time">00:00:00</h4>
+                            <p class="text-muted mb-0" id="dashboard-date">Loading date...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h4 class="fw-bold mt-5 mb-3">Quick Access</h4>
+                <div class="row g-4 slide-up" style="animation-delay: 0.2s;">
+                    <div class="col-6 col-md-3">
+                        <div class="quick-link-card glass-card p-3 rounded-4 text-center cursor-pointer" data-target="standard-calc">
+                            <i class="fa-solid fa-equals fa-2x text-primary mb-2"></i>
+                            <h6>Standard</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="quick-link-card glass-card p-3 rounded-4 text-center cursor-pointer" data-target="scientific-calc">
+                            <i class="fa-solid fa-flask fa-2x text-info mb-2"></i>
+                            <h6>Scientific</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="quick-link-card glass-card p-3 rounded-4 text-center cursor-pointer" data-target="bmi-calc">
+                            <i class="fa-solid fa-weight-scale fa-2x text-danger mb-2"></i>
+                            <h6>BMI</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-3">
+                        <div class="quick-link-card glass-card p-3 rounded-4 text-center cursor-pointer" data-target="discount-calc">
+                            <i class="fa-solid fa-tag fa-2x text-success mb-2"></i>
+                            <h6>Discount</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 1.5. Calculator Selection Section -->
+        <section id="calculator-list" class="calc-section d-none">
+            <div class="container py-5 mt-4">
+                <div class="glass-card rounded-4 p-4 mb-4 text-center">
+                    <h2 class="fw-bold mb-2">Select a Calculator</h2>
+                    <p class="text-muted mb-0">Click any calculator below to open it.</p>
+                </div>
+                <div class="row g-4">
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="quick-link-card glass-card p-4 rounded-4 text-center cursor-pointer" data-target="standard-calc">
+                            <i class="fa-solid fa-equals fa-2x text-primary mb-3"></i>
+                            <h6>Standard</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="quick-link-card glass-card p-4 rounded-4 text-center cursor-pointer" data-target="scientific-calc">
+                            <i class="fa-solid fa-flask fa-2x text-info mb-3"></i>
+                            <h6>Scientific</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="quick-link-card glass-card p-4 rounded-4 text-center cursor-pointer" data-target="age-calc">
+                            <i class="fa-solid fa-cake-candles fa-2x text-warning mb-3"></i>
+                            <h6>Age</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="quick-link-card glass-card p-4 rounded-4 text-center cursor-pointer" data-target="date-calc">
+                            <i class="fa-solid fa-calendar-days fa-2x text-success mb-3"></i>
+                            <h6>Date Difference</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="quick-link-card glass-card p-4 rounded-4 text-center cursor-pointer" data-target="bmi-calc">
+                            <i class="fa-solid fa-weight-scale fa-2x text-danger mb-3"></i>
+                            <h6>BMI</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="quick-link-card glass-card p-4 rounded-4 text-center cursor-pointer" data-target="percentage-calc">
+                            <i class="fa-solid fa-percent fa-2x text-primary mb-3"></i>
+                            <h6>Percentage</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="quick-link-card glass-card p-4 rounded-4 text-center cursor-pointer" data-target="discount-calc">
+                            <i class="fa-solid fa-tag fa-2x text-success mb-3"></i>
+                            <h6>Discount</h6>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="quick-link-card glass-card p-4 rounded-4 text-center cursor-pointer" data-target="gpa-calc">
+                            <i class="fa-solid fa-graduation-cap fa-2x text-warning mb-3"></i>
+                            <h6>GPA</h6>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Standard Calculator Section -->
+        <section id="standard-calc" class="calc-section d-none">
+            <div class="container py-5 mt-4">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-lg-4">
+                        <div class="calculator-container glass-card rounded-4 p-3 shadow-lg">
+                            <div class="d-flex justify-content-between align-items-center mb-2 px-2">
+                                <h6 class="mb-0 fw-bold">Standard</h6>
+                                <i class="fa-solid fa-clock-rotate-left cursor-pointer text-muted hover-primary" data-target="history"></i>
+                            </div>
+                            <div class="calc-display-area mb-3 p-3 rounded-3 text-end overflow-hidden position-relative">
+                                <div id="std-expression" class="expression-text text-muted small min-h-20"></div>
+                                <div id="std-result" class="result-text fw-bold fs-2 text-break">0</div>
+                            </div>
+                            <div class="calc-keypad grid-gap-2">
+                                <button class="btn btn-calc-action" onclick="StandardCalc.append('%')">%</button>
+                                <button class="btn btn-calc-action" onclick="StandardCalc.clearEntry()">CE</button>
+                                <button class="btn btn-calc-action" onclick="StandardCalc.clearAll()">C</button>
+                                <button class="btn btn-calc-action" onclick="StandardCalc.backspace()"><i class="fa-solid fa-delete-left"></i></button>
+                                
+                                <button class="btn btn-calc-action" onclick="StandardCalc.append('1/x')">1/x</button>
+                                <button class="btn btn-calc-action" onclick="StandardCalc.append('x²')">x²</button>
+                                <button class="btn btn-calc-action" onclick="StandardCalc.append('√')">√x</button>
+                                <button class="btn btn-calc-operator" onclick="StandardCalc.append('/')">÷</button>
+                                
+                                <button class="btn btn-calc-num" onclick="StandardCalc.append('7')">7</button>
+                                <button class="btn btn-calc-num" onclick="StandardCalc.append('8')">8</button>
+                                <button class="btn btn-calc-num" onclick="StandardCalc.append('9')">9</button>
+                                <button class="btn btn-calc-operator" onclick="StandardCalc.append('*')">×</button>
+                                
+                                <button class="btn btn-calc-num" onclick="StandardCalc.append('4')">4</button>
+                                <button class="btn btn-calc-num" onclick="StandardCalc.append('5')">5</button>
+                                <button class="btn btn-calc-num" onclick="StandardCalc.append('6')">6</button>
+                                <button class="btn btn-calc-operator" onclick="StandardCalc.append('-')">−</button>
+                                
+                                <button class="btn btn-calc-num" onclick="StandardCalc.append('1')">1</button>
+                                <button class="btn btn-calc-num" onclick="StandardCalc.append('2')">2</button>
+                                <button class="btn btn-calc-num" onclick="StandardCalc.append('3')">3</button>
+                                <button class="btn btn-calc-operator" onclick="StandardCalc.append('+')">+</button>
+                                
+                                <button class="btn btn-calc-num" onclick="StandardCalc.toggleSign()">+/-</button>
+                                <button class="btn btn-calc-num" onclick="StandardCalc.append('0')">0</button>
+                                <button class="btn btn-calc-num" onclick="StandardCalc.append('.')">.</button>
+                                <button class="btn btn-calc-equal btn-primary text-white" onclick="StandardCalc.calculate()">=</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Scientific Calculator Section -->
+        <section id="scientific-calc" class="calc-section d-none">
+            <div class="container py-5 mt-4">
+                <div class="row justify-content-center">
+                    <div class="col-md-10 col-lg-8">
+                        <div class="calculator-container glass-card rounded-4 p-3 shadow-lg">
+                            <div class="d-flex justify-content-between align-items-center mb-2 px-2">
+                                <h6 class="mb-0 fw-bold">Scientific</h6>
+                                <div>
+                                    <span id="angle-mode" class="badge bg-primary cursor-pointer me-2" onclick="ScientificCalc.toggleAngle()">DEG</span>
+                                    <i class="fa-solid fa-clock-rotate-left cursor-pointer text-muted hover-primary" data-target="history"></i>
+                                </div>
+                            </div>
+                            <div class="calc-display-area mb-3 p-3 rounded-3 text-end overflow-hidden position-relative">
+                                <div id="sci-expression" class="expression-text text-muted small min-h-20"></div>
+                                <div id="sci-result" class="result-text fw-bold fs-2 text-break">0</div>
+                            </div>
+                            
+                            <div class="row g-2">
+                                <div class="col-5">
+                                    <div class="calc-keypad sci-functions-grid h-100">
+                                        <button class="btn btn-calc-action btn-sm" onclick="ScientificCalc.appendFunc('sin')">sin</button>
+                                        <button class="btn btn-calc-action btn-sm" onclick="ScientificCalc.appendFunc('cos')">cos</button>
+                                        <button class="btn btn-calc-action btn-sm" onclick="ScientificCalc.appendFunc('tan')">tan</button>
+                                        
+                                        <button class="btn btn-calc-action btn-sm" onclick="ScientificCalc.appendFunc('asin')">sin⁻¹</button>
+                                        <button class="btn btn-calc-action btn-sm" onclick="ScientificCalc.appendFunc('acos')">cos⁻¹</button>
+                                        <button class="btn btn-calc-action btn-sm" onclick="ScientificCalc.appendFunc('atan')">tan⁻¹</button>
+                                        
+                                        <button class="btn btn-calc-action btn-sm" onclick="ScientificCalc.appendFunc('log')">log</button>
+                                        <button class="btn btn-calc-action btn-sm" onclick="ScientificCalc.appendFunc('ln')">ln</button>
+                                        <button class="btn btn-calc-action btn-sm" onclick="ScientificCalc.append('e')">e</button>
+                                        
+                                        <button class="btn btn-calc-action btn-sm" onclick="ScientificCalc.append('^')">xʸ</button>
+                                        <button class="btn btn-calc-action btn-sm" onclick="ScientificCalc.append('!')">n!</button>
+                                        <button class="btn btn-calc-action btn-sm" onclick="ScientificCalc.append('π')">π</button>
+
+                                        <button class="btn btn-calc-action btn-sm" onclick="ScientificCalc.append('abs')">|x|</button>
+                                        <button class="btn btn-calc-action btn-sm" onclick="ScientificCalc.append('mod')">mod</button>
+                                        <button class="btn btn-calc-action btn-sm" onclick="ScientificCalc.append('rand')">rnd</button>
+                                    </div>
+                                </div>
+                                <div class="col-7">
+                                    <div class="calc-keypad grid-gap-2">
+                                        <button class="btn btn-calc-action" onclick="ScientificCalc.append('(')">(</button>
+                                        <button class="btn btn-calc-action" onclick="ScientificCalc.append(')')">)</button>
+                                        <button class="btn btn-calc-action" onclick="ScientificCalc.clearAll()">C</button>
+                                        <button class="btn btn-calc-action" onclick="ScientificCalc.backspace()"><i class="fa-solid fa-delete-left"></i></button>
+                                        
+                                        <button class="btn btn-calc-num" onclick="ScientificCalc.append('7')">7</button>
+                                        <button class="btn btn-calc-num" onclick="ScientificCalc.append('8')">8</button>
+                                        <button class="btn btn-calc-num" onclick="ScientificCalc.append('9')">9</button>
+                                        <button class="btn btn-calc-operator" onclick="ScientificCalc.append('/')">÷</button>
+                                        
+                                        <button class="btn btn-calc-num" onclick="ScientificCalc.append('4')">4</button>
+                                        <button class="btn btn-calc-num" onclick="ScientificCalc.append('5')">5</button>
+                                        <button class="btn btn-calc-num" onclick="ScientificCalc.append('6')">6</button>
+                                        <button class="btn btn-calc-operator" onclick="ScientificCalc.append('*')">×</button>
+                                        
+                                        <button class="btn btn-calc-num" onclick="ScientificCalc.append('1')">1</button>
+                                        <button class="btn btn-calc-num" onclick="ScientificCalc.append('2')">2</button>
+                                        <button class="btn btn-calc-num" onclick="ScientificCalc.append('3')">3</button>
+                                        <button class="btn btn-calc-operator" onclick="ScientificCalc.append('-')">−</button>
+                                        
+                                        <button class="btn btn-calc-num" onclick="ScientificCalc.append('0')">0</button>
+                                        <button class="btn btn-calc-num" onclick="ScientificCalc.append('.')">.</button>
+                                        <button class="btn btn-calc-operator" onclick="ScientificCalc.append('+')">+</button>
+                                        <button class="btn btn-calc-equal btn-primary text-white" onclick="ScientificCalc.calculate()">=</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Age Calculator Section -->
+        <section id="age-calc" class="calc-section d-none">
+            <div class="container py-5 mt-4">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="glass-card rounded-4 p-4 shadow-lg">
+                            <h4 class="fw-bold mb-4"><i class="fa-solid fa-cake-candles text-warning me-2"></i>Age Calculator</h4>
+                            <form id="age-form" onsubmit="event.preventDefault(); AgeCalc.calculate();">
+                                <div class="mb-3">
+                                    <label class="form-label text-muted">Date of Birth</label>
+                                    <input type="date" id="dob-input" class="form-control form-control-lg custom-input" required>
+                                </div>
+                                <div class="mb-4">
+                                    <label class="form-label text-muted">Compare With Date</label>
+                                    <input type="date" id="compare-date-input" class="form-control form-control-lg custom-input">
+                                    <div class="form-text">Defaults to today.</div>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-lg w-100 rounded-pill shadow-sm">Calculate Age</button>
+                            </form>
+
+                            <div id="age-result-area" class="mt-4 d-none">
+                                <div class="text-center p-3 rounded-3 mb-3 main-result-bg">
+                                    <h5 class="text-muted mb-1">Your Age is</h5>
+                                    <h2 class="fw-bold text-primary mb-0" id="age-main-result">--</h2>
+                                </div>
+                                <div class="row g-2 text-center small">
+                                    <div class="col-4"><div class="p-2 border rounded-3 glass-element"><strong id="age-months">--</strong><br><span class="text-muted">Months</span></div></div>
+                                    <div class="col-4"><div class="p-2 border rounded-3 glass-element"><strong id="age-weeks">--</strong><br><span class="text-muted">Weeks</span></div></div>
+                                    <div class="col-4"><div class="p-2 border rounded-3 glass-element"><strong id="age-days">--</strong><br><span class="text-muted">Days</span></div></div>
+                                    <div class="col-4"><div class="p-2 border rounded-3 glass-element"><strong id="age-hours">--</strong><br><span class="text-muted">Hours</span></div></div>
+                                    <div class="col-4"><div class="p-2 border rounded-3 glass-element"><strong id="age-minutes">--</strong><br><span class="text-muted">Minutes</span></div></div>
+                                    <div class="col-4"><div class="p-2 border rounded-3 glass-element"><strong id="age-seconds">--</strong><br><span class="text-muted">Seconds</span></div></div>
+                                </div>
+                                <div class="mt-3 p-3 border rounded-3 glass-element text-center">
+                                    <p class="mb-1 text-muted">Next Birthday</p>
+                                    <h5 class="fw-bold text-info mb-1" id="next-birthday-countdown">--</h5>
+                                    <small id="dob-day-info">Born on a <strong>--</strong></small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Date Difference Section -->
+        <section id="date-calc" class="calc-section d-none">
+            <div class="container py-5 mt-4">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="glass-card rounded-4 p-4 shadow-lg">
+                            <h4 class="fw-bold mb-4"><i class="fa-solid fa-calendar-days text-success me-2"></i>Date Difference</h4>
+                            <form id="date-diff-form" onsubmit="event.preventDefault(); DateDiffCalc.calculate();">
+                                <div class="row g-3 mb-4">
+                                    <div class="col-sm-6">
+                                        <label class="form-label text-muted">Start Date</label>
+                                        <input type="date" id="diff-start-date" class="form-control form-control-lg custom-input" required>
+                                    </div>
+                                    <div class="col-sm-6">
+                                        <label class="form-label text-muted">End Date</label>
+                                        <input type="date" id="diff-end-date" class="form-control form-control-lg custom-input" required>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill shadow-sm">Calculate Difference</button>
+                            </form>
+                            <div id="date-diff-result-area" class="mt-4 d-none">
+                                <div class="text-center p-3 rounded-3 mb-3 main-result-bg">
+                                    <h5 class="text-muted mb-1">Difference</h5>
+                                    <h3 class="fw-bold text-success mb-0" id="date-diff-main">--</h3>
+                                </div>
+                                <div class="row g-2 text-center small">
+                                    <div class="col-6"><div class="p-2 border rounded-3 glass-element"><strong id="diff-total-days">--</strong><br><span class="text-muted">Total Days</span></div></div>
+                                    <div class="col-6"><div class="p-2 border rounded-3 glass-element"><strong id="diff-working-days">--</strong><br><span class="text-muted">Working Days</span></div></div>
+                                    <div class="col-6"><div class="p-2 border rounded-3 glass-element"><strong id="diff-weekend-days">--</strong><br><span class="text-muted">Weekend Days</span></div></div>
+                                    <div class="col-6"><div class="p-2 border rounded-3 glass-element"><strong id="diff-weeks">--</strong><br><span class="text-muted">Total Weeks</span></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. BMI Calculator Section -->
+        <section id="bmi-calc" class="calc-section d-none">
+            <div class="container py-5 mt-4">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="glass-card rounded-4 p-4 shadow-lg">
+                            <h4 class="fw-bold mb-4"><i class="fa-solid fa-weight-scale text-danger me-2"></i>BMI Calculator</h4>
+                            <ul class="nav nav-pills nav-fill mb-3 glass-nav-pills" id="bmi-tabs">
+                                <li class="nav-item">
+                                    <a class="nav-link active" href="#" onclick="BmiCalc.setSystem('metric')">Metric</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="nav-link" href="#" onclick="BmiCalc.setSystem('imperial')">Imperial</a>
+                                </li>
+                            </ul>
+                            
+                            <form id="bmi-form" onsubmit="event.preventDefault(); BmiCalc.calculate();">
+                                <div id="bmi-metric-inputs">
+                                    <div class="mb-3">
+                                        <label class="form-label text-muted">Height (cm)</label>
+                                        <input type="number" step="0.1" id="bmi-height-cm" class="form-control form-control-lg custom-input" placeholder="e.g. 175">
+                                    </div>
+                                    <div class="mb-4">
+                                        <label class="form-label text-muted">Weight (kg)</label>
+                                        <input type="number" step="0.1" id="bmi-weight-kg" class="form-control form-control-lg custom-input" placeholder="e.g. 70">
+                                    </div>
+                                </div>
+                                <div id="bmi-imperial-inputs" class="d-none">
+                                    <div class="row g-2 mb-3">
+                                        <label class="form-label text-muted w-100">Height (ft & in)</label>
+                                        <div class="col-6">
+                                            <input type="number" id="bmi-height-ft" class="form-control form-control-lg custom-input" placeholder="ft">
+                                        </div>
+                                        <div class="col-6">
+                                            <input type="number" id="bmi-height-in" class="form-control form-control-lg custom-input" placeholder="in">
+                                        </div>
+                                    </div>
+                                    <div class="mb-4">
+                                        <label class="form-label text-muted">Weight (lbs)</label>
+                                        <input type="number" step="0.1" id="bmi-weight-lbs" class="form-control form-control-lg custom-input" placeholder="e.g. 150">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-danger btn-lg w-100 rounded-pill shadow-sm">Calculate BMI</button>
+                            </form>
+
+                            <div id="bmi-result-area" class="mt-4 d-none text-center">
+                                <h2 class="fw-bold mb-1" id="bmi-score">--</h2>
+                                <h5 class="fw-bold mb-3 px-3 py-1 rounded-pill d-inline-block text-white" id="bmi-category">--</h5>
+                                
+                                <div class="progress mb-3" style="height: 10px;">
+                                    <div id="bmi-progress" class="progress-bar" role="progressbar" style="width: 0%;"></div>
+                                </div>
+                                
+                                <p class="text-muted small mb-1">Healthy Weight Range:</p>
+                                <strong id="bmi-healthy-range">--</strong>
+                                
+                                <div class="mt-3 p-3 rounded-3 glass-element border text-start small">
+                                    <i class="fa-solid fa-lightbulb text-warning me-1"></i> <span id="bmi-tips">--</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Percentage Section -->
+        <section id="percentage-calc" class="calc-section d-none">
+            <div class="container py-5 mt-4">
+                <div class="row justify-content-center">
+                    <div class="col-md-10 col-lg-8">
+                        <div class="glass-card rounded-4 p-4 shadow-lg">
+                            <h4 class="fw-bold mb-4"><i class="fa-solid fa-percent text-primary me-2"></i>Percentage Calculator</h4>
+                            <div class="row g-4">
+                                <!-- Type 1: X is what % of Y -->
+                                <div class="col-md-6">
+                                    <div class="p-3 border rounded-3 glass-element h-100">
+                                        <h6 class="fw-bold mb-3">Find Percentage</h6>
+                                        <div class="d-flex align-items-center mb-2">
+                                            <input type="number" id="perc-x1" class="form-control form-control-sm me-2 custom-input" placeholder="X">
+                                            <span class="me-2">is what % of</span>
+                                            <input type="number" id="perc-y1" class="form-control form-control-sm me-2 custom-input" placeholder="Y">
+                                        </div>
+                                        <button class="btn btn-primary btn-sm w-100 mb-2" onclick="PercentageCalc.calcFindPercentage()">Calculate</button>
+                                        <div class="fw-bold text-center text-primary" id="perc-res1">Result: --</div>
+                                    </div>
+                                </div>
+                                <!-- Type 2: What is X % of Y -->
+                                <div class="col-md-6">
+                                    <div class="p-3 border rounded-3 glass-element h-100">
+                                        <h6 class="fw-bold mb-3">Value of Percentage</h6>
+                                        <div class="d-flex align-items-center mb-2">
+                                            <span class="me-2">What is</span>
+                                            <input type="number" id="perc-x2" class="form-control form-control-sm me-2 custom-input" placeholder="X%">
+                                            <span class="me-2">of</span>
+                                            <input type="number" id="perc-y2" class="form-control form-control-sm me-2 custom-input" placeholder="Y">
+                                        </div>
+                                        <button class="btn btn-primary btn-sm w-100 mb-2" onclick="PercentageCalc.calcValueOfPercentage()">Calculate</button>
+                                        <div class="fw-bold text-center text-primary" id="perc-res2">Result: --</div>
+                                    </div>
+                                </div>
+                                <!-- Type 3: Increase/Decrease -->
+                                <div class="col-md-6">
+                                    <div class="p-3 border rounded-3 glass-element h-100">
+                                        <h6 class="fw-bold mb-3">Increase/Decrease</h6>
+                                        <div class="d-flex align-items-center mb-2">
+                                            <input type="number" id="perc-x3" class="form-control form-control-sm me-2 custom-input" placeholder="Value">
+                                            <select id="perc-op3" class="form-select form-select-sm me-2 custom-input" style="width: auto;">
+                                                <option value="inc">+ Increase</option>
+                                                <option value="dec">- Decrease</option>
+                                            </select>
+                                            <span class="me-2">by</span>
+                                            <input type="number" id="perc-y3" class="form-control form-control-sm me-2 custom-input" placeholder="%">
+                                        </div>
+                                        <button class="btn btn-primary btn-sm w-100 mb-2" onclick="PercentageCalc.calcIncreaseDecrease()">Calculate</button>
+                                        <div class="fw-bold text-center text-primary" id="perc-res3">Result: --</div>
+                                    </div>
+                                </div>
+                                <!-- Type 4: % Difference -->
+                                <div class="col-md-6">
+                                    <div class="p-3 border rounded-3 glass-element h-100">
+                                        <h6 class="fw-bold mb-3">Percentage Change</h6>
+                                        <div class="d-flex align-items-center mb-2">
+                                            <span class="me-2">From</span>
+                                            <input type="number" id="perc-x4" class="form-control form-control-sm me-2 custom-input" placeholder="Old">
+                                            <span class="me-2">to</span>
+                                            <input type="number" id="perc-y4" class="form-control form-control-sm me-2 custom-input" placeholder="New">
+                                        </div>
+                                        <button class="btn btn-primary btn-sm w-100 mb-2" onclick="PercentageCalc.calcChange()">Calculate</button>
+                                        <div class="fw-bold text-center text-primary" id="perc-res4">Result: --</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. Discount Section -->
+        <section id="discount-calc" class="calc-section d-none">
+            <div class="container py-5 mt-4">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="glass-card rounded-4 p-4 shadow-lg">
+                            <h4 class="fw-bold mb-4"><i class="fa-solid fa-tag text-success me-2"></i>Discount Calculator</h4>
+                            <form id="discount-form" onsubmit="event.preventDefault(); DiscountCalc.calculate();">
+                                <div class="mb-3">
+                                    <label class="form-label text-muted">Original Price</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text custom-input-group">$</span>
+                                        <input type="number" step="0.01" id="disc-original" class="form-control form-control-lg custom-input" required>
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label class="form-label text-muted">Discount (%)</label>
+                                    <div class="input-group">
+                                        <input type="number" step="0.1" id="disc-percent" class="form-control form-control-lg custom-input" required>
+                                        <span class="input-group-text custom-input-group">%</span>
+                                    </div>
+                                </div>
+                                <div class="row g-3 mb-4">
+                                    <div class="col-6">
+                                        <label class="form-label text-muted">Tax (%) <small>(Optional)</small></label>
+                                        <input type="number" step="0.1" id="disc-tax" class="form-control form-control-lg custom-input">
+                                    </div>
+                                    <div class="col-6">
+                                        <label class="form-label text-muted">Shipping <small>(Optional)</small></label>
+                                        <div class="input-group">
+                                            <span class="input-group-text custom-input-group">$</span>
+                                            <input type="number" step="0.01" id="disc-shipping" class="form-control form-control-lg custom-input">
+                                        </div>
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-success btn-lg w-100 rounded-pill shadow-sm">Calculate Final Price</button>
+                            </form>
+
+                            <div id="discount-result-area" class="mt-4 d-none">
+                                <div class="text-center p-3 rounded-3 mb-3 main-result-bg">
+                                    <h5 class="text-muted mb-1">Final Price</h5>
+                                    <h2 class="fw-bold text-success mb-0" id="disc-final">--</h2>
+                                </div>
+                                <ul class="list-group list-group-flush bg-transparent">
+                                    <li class="list-group-item bg-transparent d-flex justify-content-between text-muted">
+                                        <span>Original Price:</span> <strong id="disc-orig-display">--</strong>
+                                    </li>
+                                    <li class="list-group-item bg-transparent d-flex justify-content-between text-success">
+                                        <span>Discount Amount:</span> <strong id="disc-amount">--</strong>
+                                    </li>
+                                    <li class="list-group-item bg-transparent d-flex justify-content-between text-danger">
+                                        <span>Tax Amount:</span> <strong id="disc-tax-amount">--</strong>
+                                    </li>
+                                    <li class="list-group-item bg-transparent d-flex justify-content-between text-muted">
+                                        <span>Shipping:</span> <strong id="disc-ship-amount">--</strong>
+                                    </li>
+                                </ul>
+                                <div class="mt-3 p-3 bg-success-subtle rounded-3 text-center text-success border border-success-subtle">
+                                    <strong>Total Savings: </strong><span class="fw-bold fs-5" id="disc-savings">--</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. GPA Section -->
+        <section id="gpa-calc" class="calc-section d-none">
+            <div class="container py-5 mt-4">
+                <div class="row justify-content-center">
+                    <div class="col-md-10 col-lg-8">
+                        <div class="glass-card rounded-4 p-4 shadow-lg">
+                            <h4 class="fw-bold mb-4"><i class="fa-solid fa-graduation-cap text-warning me-2"></i>GPA Calculator</h4>
+                            
+                            <div class="table-responsive mb-3">
+                                <table class="table table-borderless align-middle" id="gpa-table">
+                                    <thead>
+                                        <tr class="text-muted small border-bottom">
+                                            <th>Subject (Optional)</th>
+                                            <th style="width: 120px;">Credits</th>
+                                            <th style="width: 150px;">Grade</th>
+                                            <th style="width: 50px;"></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="gpa-body">
+                                        <!-- Rows added dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="d-flex justify-content-between mb-4">
+                                <button class="btn btn-outline-primary btn-sm rounded-pill" onclick="GpaCalc.addRow()">
+                                    <i class="fa-solid fa-plus me-1"></i> Add Subject
+                                </button>
+                                <button class="btn btn-outline-danger btn-sm rounded-pill" onclick="GpaCalc.reset()">
+                                    <i class="fa-solid fa-trash me-1"></i> Clear All
+                                </button>
+                            </div>
+                            <button class="btn btn-warning text-dark btn-lg w-100 rounded-pill shadow-sm fw-bold mb-4" onclick="GpaCalc.calculate()">Calculate GPA</button>
+
+                            <div id="gpa-result-area" class="row g-3 d-none">
+                                <div class="col-md-6">
+                                    <div class="p-4 rounded-3 text-center border h-100 glass-element">
+                                        <h5 class="text-muted mb-2">Semester GPA</h5>
+                                        <h1 class="fw-bold text-warning mb-0" id="gpa-score">--</h1>
+                                        <div class="mt-2 badge bg-dark" id="gpa-performance">--</div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="p-4 rounded-3 border h-100 glass-element d-flex flex-column justify-content-center">
+                                        <div class="d-flex justify-content-between mb-2 pb-2 border-bottom">
+                                            <span class="text-muted">Total Credits:</span>
+                                            <strong class="fs-5" id="gpa-credits">--</strong>
+                                        </div>
+                                        <div class="d-flex justify-content-between">
+                                            <span class="text-muted">Total Points:</span>
+                                            <strong class="fs-5" id="gpa-points">--</strong>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. History Section -->
+        <section id="history" class="calc-section d-none">
+            <div class="container py-5 mt-4">
+                <div class="row justify-content-center">
+                    <div class="col-md-10 col-lg-8">
+                        <div class="glass-card rounded-4 p-4 shadow-lg min-vh-50">
+                            <div class="d-flex justify-content-between align-items-center mb-4">
+                                <h4 class="fw-bold mb-0"><i class="fa-solid fa-clock-rotate-left text-primary me-2"></i>Calculation History</h4>
+                                <div>
+                                    <button class="btn btn-sm btn-outline-secondary me-2" onclick="HistoryMgr.exportJSON()"><i class="fa-solid fa-download me-1"></i>Export</button>
+                                    <button class="btn btn-sm btn-outline-danger" onclick="HistoryMgr.clearAll()"><i class="fa-solid fa-trash me-1"></i>Clear All</button>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <div class="input-group">
+                                    <span class="input-group-text bg-transparent border-end-0 custom-input-group"><i class="fa-solid fa-search text-muted"></i></span>
+                                    <input type="text" class="form-control border-start-0 custom-input" id="history-search" placeholder="Search history..." oninput="HistoryMgr.renderList()">
+                                </div>
+                            </div>
+
+                            <div id="history-list" class="d-flex flex-column gap-3">
+                                <!-- History items rendered here -->
+                            </div>
+                            
+                            <div id="history-empty" class="text-center py-5 text-muted d-none">
+                                <i class="fa-solid fa-folder-open fa-3x mb-3 opacity-50"></i>
+                                <h5>No History Found</h5>
+                                <p>Calculations you make will appear here.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. About Section -->
+        <section id="about" class="calc-section d-none">
+            <div class="container py-5 mt-4 text-center">
+                <div class="row justify-content-center">
+                    <div class="col-md-8 col-lg-6">
+                        <div class="glass-card rounded-4 p-5 shadow-lg slide-up">
+                            <div class="mb-4 text-primary">
+                                <i class="fa-solid fa-calculator fa-4x"></i>
+                            </div>
+                            <h2 class="fw-bold mb-3">Advanced Calculator Suite</h2>
+                            <p class="text-muted mb-4">A premium, modern, responsive web application for all your calculation needs. Built with HTML, CSS, Bootstrap 5, and Vanilla JavaScript.</p>
+                            <hr class="border-secondary mb-4">
+                            <p class="mb-1 fw-bold">Developed for Professional Internship</p>
+                            <p class="small text-muted">Version 1.0.0</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/bootstrap.bundle.min.js"></script>
+    
+    <!-- Application Scripts -->
+    <script src="history.js"></script>
+    <script src="app.js"></script>
+    <script src="standard.js"></script>
+    <script src="scientific.js"></script>
+    <script src="age.js"></script>
+    <script src="dateDifference.js"></script>
+    <script src="bmi.js"></script>
+    <script src="percentage.js"></script>
+    <script src="discount.js"></script>
+    <script src="gpa.js"></script>
+
+</body>
+</html>
